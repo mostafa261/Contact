@@ -1,0 +1,182 @@
+/* Bootstrap handles layout, spacing, sizing and cards.
+   This file only holds what Bootstrap has no utility for. */
+
+:root {
+  --purple: #7c3aed;
+  --gradient-primary: linear-gradient(135deg, #7c3aed, #4f46e5);
+  --gradient-blue: linear-gradient(135deg, #3b82f6, #2563eb);
+  --gradient-amber: linear-gradient(135deg, #fbbf24, #f97316);
+  --gradient-red: linear-gradient(135deg, #f43f5e, #e11d48);
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: linear-gradient(160deg, #f5f3ff 0%, #f8f9fe 40%, #f0fdf4 100%) fixed;
+  min-height: 100vh;
+}
+.min-w-0 {
+  min-width: 0;
+}
+
+/* ===== Overall scale (zoom-out): everything is in rem, so this one line controls it ===== */
+html {
+  font-size: 14px;
+}
+@media (min-width: 1700px) {
+  .container {
+    max-width: 1520px;
+  }
+}
+@media (min-width: 576px) {
+  .modal-dialog {
+    --bs-modal-width: 31.25rem;
+  }
+}
+
+/* ===== Gradients ===== */
+.bg-gradient-blue {
+  background: var(--gradient-blue);
+}
+.bg-gradient-amber {
+  background: var(--gradient-amber);
+}
+.bg-gradient-red {
+  background: var(--gradient-red);
+}
+.brand-logo {
+  background: var(--gradient-primary);
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
+}
+.brand-accent {
+  color: var(--purple);
+}
+.btn-gradient {
+  background: var(--gradient-primary);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.3);
+}
+.btn-gradient:hover,
+.btn-gradient:active {
+  background: var(--gradient-primary);
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+/* ===== Icon box sizes ===== */
+.icon-sm {
+  width: 2rem;
+  height: 2rem;
+}
+.icon-md {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.icon-lg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.icon-xl {
+  width: 6.25rem;
+  height: 6.25rem;
+}
+.empty-icon {
+  color: #d1d5db;
+}
+
+/* ===== Contact card ===== */
+.contact-avatar {
+  width: 4.375rem;
+  height: 4.375rem;
+}
+.profile-avatar {
+  width: 3.125rem;
+  height: 3.125rem;
+}
+.avatar-badge {
+  width: 1.625rem;
+  height: 1.625rem;
+  font-size: 0.6875rem;
+  border: 2px solid #fff;
+}
+.avatar-badge-favorite {
+  top: -0.375rem;
+  right: -0.5rem;
+  background: #fbbf24;
+}
+.avatar-badge-emergency {
+  bottom: -0.375rem;
+  right: -0.5rem;
+  background: #f43f5e;
+}
+.chip-phone {
+  background: #dbeafe;
+  color: #2563eb;
+}
+.chip-email,
+.action-mail {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+.chip-address {
+  background: #d1fae5;
+  color: #059669;
+}
+.action-call {
+  background: #ecfdf5;
+  color: #059669;
+}
+.tag-group {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+.tag-emergency {
+  background: #fff1f2;
+  color: #e11d48;
+}
+.action-favorite {
+  background: #fef9c3;
+  color: #f59e0b;
+}
+.action-emergency {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+/* ===== Sidebar ===== */
+.side-header-favorites {
+  background: #fef9ee;
+}
+.side-header-emergency {
+  background: #fef2f2;
+}
+.side-body {
+  min-height: 8.4rem;
+}
+
+/* ===== Modal ===== */
+.photo-circle {
+  width: 6.25rem;
+  height: 6.25rem;
+  border: 3px dashed #d1d5db;
+}
+.photo-label {
+  color: var(--purple);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+}
+.flag-check {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 6px;
+}
+.flag-check:checked {
+  background-color: var(--purple);
+  border-color: var(--purple);
+}
+textarea.form-control {
+  resize: none;
+}

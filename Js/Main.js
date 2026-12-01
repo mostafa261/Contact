@@ -1,0 +1,169 @@
+//creat product
+//save in localstorage
+//clear inputs
+//read
+//count
+//delete
+//update
+//search
+//clean   data
+
+//variables
+let contactPhoto = document.getElementById("contactPhoto");
+let fullName = document.getElementById("fullName");
+let phoneNumber = document.getElementById("phoneNumber");
+let emailAddress = document.getElementById("emailAddress");
+let address = document.getElementById("address");
+let group = document.getElementById("group");
+let notes = document.getElementById("notes");
+let isFavorite = document.getElementById("isFavorite");
+let isEmergency = document.getElementById("isEmergency");
+let cancelBtn = document.getElementById("cancelBtn");
+let saveContactBtn = document.getElementById("saveContactBtn");
+let Contacts;
+if (localStorage.Contacts != null) {
+  Contacts = JSON.parse(localStorage.Contacts);
+} else {
+  Contacts = [];
+}
+
+saveContactBtn.onclick = function (e) {
+  e.preventDefault();
+  let NewContact = {
+    contactPhoto: contactPhoto.value,
+    fullName: fullName.value,
+    phoneNumber: phoneNumber.value,
+    emailAddress: emailAddress.value,
+    address: address.value,
+    group: group.value,
+    notes: notes.value,
+    isFavorite: isFavorite.checked,
+    isEmergency: isEmergency.checked,
+  };
+  Contacts.push(NewContact);
+  localStorage.setItem("Contacts", JSON.stringify(Contacts));
+  clearData();
+  displayContacts();
+};
+function clearData() {
+  contactPhoto.value = "";
+  fullName.value = "";
+  phoneNumber.value = "";
+  emailAddress.value = "";
+  address.value = "";
+  group.value = "";
+  notes.value = "";
+  isFavorite.checked = false;
+  isEmergency.checked = false;
+}
+function displayContacts() {
+  let card = " ";
+  let emptycontant = "";
+  if (Contacts.length > 0) {
+    for (let i = 0; i < Contacts.length; i++) {
+      let star = Contacts[i].isFavorite
+        ? `<span class="avatar-badge avatar-badge-favorite position-absolute d-flex align-items-center justify-content-center rounded-circle text-white"
+                  ><i class="fa-solid fa-star"></i></span>`
+        : "";
+      let Hart = Contacts[i].isEmergency
+        ? `<span class="avatar-badge avatar-badge-emergency position-absolute d-flex align-items-center justify-content-center rounded-circle text-white"
+                  ><i class="fa-solid fa-heart-pulse"></i></span>`
+        : "";
+      card += `<div class="col-12 col-xl-6">
+        <article class="contact-card card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+          <div class="card-body d-flex flex-column gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div
+                class="contact-avatar position-relative bg-gradient-amber d-flex align-items-center justify-content-center flex-shrink-0 rounded-4 text-white fs-4 fw-bold">
+                <span class="contact-initials">ME</span>   
+                  ${star}  
+                  ${Hart}   
+              </div>
+              <div class="min-w-0">
+                <h3 class="contact-name h6 fw-bold mb-2">${Contacts[i].fullName}</h3>
+                <p class="d-flex align-items-center gap-2 text-secondary mb-0">
+                  <span class="chip-phone icon-sm d-flex align-items-center justify-content-center rounded-2"
+                    ><i class="fa-solid fa-phone small"></i
+                  ></span>
+                  <span class="contact-phone">${Contacts[i].phoneNumber}</span>
+                </p>
+              </div>
+            </div>
+            <p class="d-flex align-items-center gap-2 text-secondary mb-0">
+              <span class="chip-email icon-sm d-flex align-items-center justify-content-center rounded-2"
+                ><i class="fa-solid fa-envelope small"></i
+              ></span>
+              <span class="contact-email">${Contacts[i].emailAddress}</span>
+            </p>
+            <p class="d-flex align-items-center gap-2 text-secondary mb-0">
+              <span class="chip-address icon-sm d-flex align-items-center justify-content-center rounded-2"
+                ><i class="fa-solid fa-location-dot small"></i
+              ></span>
+              <span class="contact-address">${Contacts[i].address}</span>
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tag-group badge fw-medium rounded-2">${Contacts[i].group}</span>
+              <span class="tag-emergency badge fw-medium rounded-2"
+                ><i class="fa-solid fa-heart-pulse"></i> Emergency</span
+              >
+            </div>
+          </div>
+          <div class="card-footer bg-light border-top d-flex align-items-center justify-content-between px-3 py-3">
+            <div class="d-flex gap-2">
+              <a
+                class="action-call icon-md d-flex align-items-center justify-content-center rounded-3 text-decoration-none"
+                href="tel:${Contacts[i].phoneNumber}"
+                aria-label="Call"
+                ><i class="fa-solid fa-phone"></i
+              ></a>
+              <a
+                class="action-mail icon-md d-flex align-items-center justify-content-center rounded-3 text-decoration-none"
+                href="mailto:${Contacts[i].emailAddress}"
+                aria-label="Email"
+                ><i class="fa-solid fa-envelope"></i
+              ></a>
+            </div>
+            <div class="d-flex gap-2">
+              <button
+                class="action-favorite btn icon-md p-0 d-flex align-items-center justify-content-center rounded-3"
+                type="button"
+                aria-label="Toggle favorite">
+                <i class="fa-solid fa-star"></i>
+              </button>
+              <button
+                class="action-emergency btn icon-md p-0 d-flex align-items-center justify-content-center rounded-3"
+                type="button"
+                aria-label="Toggle emergency">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </button>
+              <button
+                class="action-edit btn btn-light icon-md p-0 d-flex align-items-center justify-content-center rounded-3 text-secondary"
+                type="button"
+                aria-label="Edit">
+                <i class="fa-solid fa-pencil"></i>
+              </button>
+              <button
+                class="action-delete btn btn-light icon-md p-0 d-flex align-items-center justify-content-center rounded-3 text-secondary"
+                type="button"
+                aria-label="Delete">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>`;
+
+      document.getElementById("contactsList").innerHTML = card;
+    }
+  } else {
+    emptycontant += `
+        <div class="icon-xl bg-light d-inline-flex align-items-center justify-content-center rounded-4 fs-1 mb-4 empty-icon">
+        <i class="fa-solid fa-address-book"></i>
+        </div>
+        <p class="fs-5 fw-medium mb-1">No contacts found</p>
+        <p class="text-body-tertiary mb-0">Click "Add Contact" to get started</p>
+      `;
+    document.getElementById("contactsEmptyState").innerHTML = emptycontant;
+  }
+}
+displayContacts();
