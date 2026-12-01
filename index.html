@@ -64,7 +64,7 @@
                 class="icon-lg bg-gradient-blue d-flex align-items-center justify-content-center flex-shrink-0 rounded-4 text-white fs-5">
                 <i class="fa-solid fa-users"></i>
               </div>
-              <div>
+              <div id="total">
                 <p class="small fw-medium text-secondary text-uppercase mb-0">Total</p>
                 <p id="totalCount" class="fs-2 fw-bold lh-1 mb-0">0</p>
               </div>
@@ -114,6 +114,7 @@
             <input
               id="searchInput"
               type="text"
+              oninput="searchContacts(this.value)"
               class="form-control border-start-0 rounded-end-4 py-3"
               placeholder="Search by name, phone, or email..." />
           </div>
