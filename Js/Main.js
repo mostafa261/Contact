@@ -21,12 +21,14 @@ let isEmergency = document.getElementById("isEmergency");
 let cancelBtn = document.getElementById("cancelBtn");
 let saveContactBtn = document.getElementById("saveContactBtn");
 let Contacts;
+let temp;
+let mood = "create";
 if (localStorage.Contacts != null) {
   Contacts = JSON.parse(localStorage.Contacts);
 } else {
   Contacts = [];
 }
-
+let Tittle;
 saveContactBtn.onclick = function (e) {
   e.preventDefault();
   let NewContact = {
@@ -40,7 +42,13 @@ saveContactBtn.onclick = function (e) {
     isFavorite: isFavorite.checked,
     isEmergency: isEmergency.checked,
   };
-  Contacts.push(NewContact);
+  if (mood === "create") {
+    Contacts.push(NewContact);
+  } else {
+    Contacts[temp] = NewContact;
+    mood = "create";
+  }
+
   localStorage.setItem("Contacts", JSON.stringify(Contacts));
   clearData();
   displayContacts();
@@ -138,13 +146,16 @@ function displayContacts() {
               </button>
               <button
                 class="action-edit btn btn-light icon-md p-0 d-flex align-items-center justify-content-center rounded-3 text-secondary"
+                onclick="Update(${i})"
                 type="button"
-                aria-label="Edit">
+                data-bs-toggle="modal"
+                data-bs-target="#contactModal">
                 <i class="fa-solid fa-pencil"></i>
               </button>
               <button
                 class="action-delete btn btn-light icon-md p-0 d-flex align-items-center justify-content-center rounded-3 text-secondary"
                 type="button"
+                onclick="Deletitem(${i})"
                 aria-label="Delete">
                 <i class="fa-solid fa-trash"></i>
               </button>
@@ -156,6 +167,7 @@ function displayContacts() {
       document.getElementById("contactsList").innerHTML = card;
     }
   } else {
+    document.getElementById("contactsList").innerHTML = "";
     emptycontant += `
         <div class="icon-xl bg-light d-inline-flex align-items-center justify-content-center rounded-4 fs-1 mb-4 empty-icon">
         <i class="fa-solid fa-address-book"></i>
@@ -167,3 +179,23 @@ function displayContacts() {
   }
 }
 displayContacts();
+
+function Deletitem(i) {
+  Contacts.splice(i, 1);
+  localStorage.setItem("Contacts", JSON.stringify(Contacts));
+  displayContacts();
+}
+
+function Update(i) {
+  contactPhoto.value = Contacts[i].contactPhoto;
+  fullName.value = Contacts[i].fullName;
+  phoneNumber.value = Contacts[i].phoneNumber;
+  emailAddress.value = Contacts[i].emailAddress;
+  address.value = Contacts[i].address;
+  group.value = Contacts[i].group;
+  notes.value = Contacts[i].notes;
+  isFavorite.checked = Contacts[i].isFavorite;
+  isEmergency.checked = Contacts[i].isEmergency;
+  temp = i;
+  mood = "Update";
+}
