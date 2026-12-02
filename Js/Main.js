@@ -23,6 +23,7 @@ let saveContactBtn = document.getElementById("saveContactBtn");
 let totalCount = document.getElementById("totalCount");
 let favoritesCount = document.getElementById("favoritesCount");
 let contactModalTitle = document.getElementById("contactModalTitle");
+let contactForm = document.getElementById("contactForm");
 let Contacts;
 let temp;
 //let mood = "create";
@@ -43,6 +44,7 @@ if (localStorage.Contacts != null) {
 let Tittle;
 saveContactBtn.onclick = function (e) {
   e.preventDefault();
+  if (!contactForm.checkValidity()) return;
   let NewContact = {
     contactPhoto: contactPhoto.value,
     fullName: fullName.value,
@@ -64,6 +66,12 @@ saveContactBtn.onclick = function (e) {
   localStorage.setItem("Contacts", JSON.stringify(Contacts));
   clearData();
   displayContacts();
+
+  Swal.fire({
+    title: "Drag me!",
+    icon: "success",
+    draggable: true,
+  });
 };
 function clearData() {
   contactPhoto.value = "";
@@ -123,9 +131,13 @@ function displayContacts() {
             </p>
             <div class="d-flex flex-wrap gap-2">
               <span class="tag-group badge fw-medium rounded-2">${Contacts[i].group}</span>
-              <span class="tag-emergency badge fw-medium rounded-2"
+              ${
+                Contacts[i].isEmergency
+                  ? `              <span class="tag-emergency badge fw-medium rounded-2"
                 ><i class="fa-solid fa-heart-pulse"></i> Emergency</span
-              >
+              >`
+                  : ""
+              }
             </div>
           </div>
           <div class="card-footer bg-light border-top d-flex align-items-center justify-content-between px-3 py-3">
@@ -152,7 +164,7 @@ function displayContacts() {
                 <i class="fa-solid fa-star"></i>
               </button>
               <button
-                class="action-emergency btn icon-md p-0 d-flex align-items-center justify-content-center rounded-3 ${Contacts[i].isEmergency ? "is-active" : ""}"
+                class="action-emergency btn icon-md  p-0 d-flex align-items-center justify-content-center rounded-3 ${Contacts[i].isEmergency ? "is-active" : ""}"
                 type="button"
                 onclick="toggleEmergency(${i})"
                 aria-label="Toggle emergency">

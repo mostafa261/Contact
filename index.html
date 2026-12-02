@@ -204,10 +204,11 @@
                 <input
                   id="fullName"
                   name="fullName"
+                  required
+                  minlength="3"
                   type="text"
                   class="form-control form-control-lg bg-light rounded-3"
-                  placeholder="Enter full name"
-                  required />
+                  placeholder="Enter full name" />
                 <div id="fullNameError" class="invalid-feedback">
                   Name should contain only letters and spaces (2-50 characters)
                 </div>
@@ -415,7 +416,8 @@
       </div>
     </template>
     <script src="./Js/Main.js"></script>
-    <script></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
