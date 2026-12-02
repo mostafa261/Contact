@@ -134,11 +134,13 @@ html {
   background: #fff1f2;
   color: #e11d48;
 }
-.action-favorite:hover {
+.action-favorite:hover,
+.action-favorite.is-active {
   background: #fef9c3;
   color: #f59e0b;
 }
-.action-emergency:hover {
+.action-emergency:hover,
+.action-emergency.is-active {
   background: #ffe4e6;
   color: #e11d48;
 }

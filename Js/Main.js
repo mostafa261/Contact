@@ -22,9 +22,19 @@ let cancelBtn = document.getElementById("cancelBtn");
 let saveContactBtn = document.getElementById("saveContactBtn");
 let totalCount = document.getElementById("totalCount");
 let favoritesCount = document.getElementById("favoritesCount");
+let contactModalTitle = document.getElementById("contactModalTitle");
 let Contacts;
 let temp;
-let mood = "create";
+//let mood = "create";
+function setMode(newMode) {
+  mood = newMode;
+  if (mood === "create") {
+    document.getElementById("contactModalTitle").innerHTML = `Add New Content`;
+  } else {
+    document.getElementById("contactModalTitle").innerHTML = `Update Content`;
+  }
+}
+
 if (localStorage.Contacts != null) {
   Contacts = JSON.parse(localStorage.Contacts);
 } else {
@@ -48,7 +58,7 @@ saveContactBtn.onclick = function (e) {
     Contacts.push(NewContact);
   } else {
     Contacts[temp] = NewContact;
-    mood = "create";
+    setMode("create");
   }
 
   localStorage.setItem("Contacts", JSON.stringify(Contacts));
@@ -85,7 +95,7 @@ function displayContacts() {
             <div class="d-flex align-items-center gap-3">
               <div
                 class="contact-avatar position-relative bg-gradient-amber d-flex align-items-center justify-content-center flex-shrink-0 rounded-4 text-white fs-4 fw-bold">
-                <span class="contact-initials">ME</span>   
+                <span class="contact-initials">${getInitials(Contacts[i].fullName)}</span>   
                   ${star}  
                   ${Hart}   
               </div>
@@ -135,14 +145,16 @@ function displayContacts() {
             </div>
             <div class="d-flex gap-2">
               <button
-                class="action-favorite btn icon-md p-0 d-flex align-items-center justify-content-center rounded-3"
+                class="action-favorite btn icon-md p-0 d-flex align-items-center justify-content-center rounded-3 ${Contacts[i].isFavorite ? "is-active" : ""}"
                 type="button"
+                onclick="toggleFavorite(${i})"
                 aria-label="Toggle favorite">
                 <i class="fa-solid fa-star"></i>
               </button>
               <button
-                class="action-emergency btn icon-md p-0 d-flex align-items-center justify-content-center rounded-3"
+                class="action-emergency btn icon-md p-0 d-flex align-items-center justify-content-center rounded-3 ${Contacts[i].isEmergency ? "is-active" : ""}"
                 type="button"
+                onclick="toggleEmergency(${i})"
                 aria-label="Toggle emergency">
                 <i class="fa-solid fa-heart-pulse"></i>
               </button>
@@ -179,10 +191,47 @@ function displayContacts() {
       `;
     document.getElementById("contactsEmptyState").innerHTML = emptycontant;
   }
-  total();
 }
+total();
 displayContacts();
 
+//display Sidebar
+function renderSidebarLists() {
+  let favHTML = "";
+  let emgHTML = "";
+
+  for (let i = 0; i < Contacts.length; i++) {
+    let item = ` <div class="side-item d-flex align-items-center gap-3 p-2 rounded-3 bg-light">
+        <div
+          class="side-item-avatar bg-gradient-amber icon-md d-flex align-items-center justify-content-center rounded-3 text-white fw-bold small">
+        <span class="contact-initials">${getInitials(Contacts[i].fullName)}</span>   
+        </div>
+        <div class="flex-grow-1">
+          <p class="side-item-name fw-semibold mb-0">${Contacts[i].fullName}</p>
+          <p class="side-item-phone small text-secondary mb-0">${Contacts[i].phoneNumber}</p>
+        </div>
+        <a
+          class="action-call icon-sm d-flex align-items-center justify-content-center rounded-2 text-decoration-none"
+          href="tel:"
+          aria-label="Call"
+          ><i class="fa-solid fa-phone"></i
+        ></a>
+      </div>`;
+
+    if (Contacts[i].isFavorite) {
+      favHTML += item;
+    }
+    if (Contacts[i].isEmergency) {
+      emgHTML += item;
+    }
+  }
+
+  document.getElementById("favoritesList").innerHTML =
+    favHTML || `<p class="text-body-tertiary small mb-0">No favorites yet</p>`;
+  document.getElementById("emergencyList").innerHTML =
+    emgHTML || `<p class="text-body-tertiary small mb-0">No emergency contacts yet</p>`;
+}
+renderSidebarLists();
 function Deletitem(i) {
   Contacts.splice(i, 1);
   localStorage.setItem("Contacts", JSON.stringify(Contacts));
@@ -200,7 +249,7 @@ function Update(i) {
   isFavorite.checked = Contacts[i].isFavorite;
   isEmergency.checked = Contacts[i].isEmergency;
   temp = i;
-  mood = "Update";
+  setMode("Update");
 }
 function total() {
   let favoritesCounter = 0;
@@ -218,7 +267,10 @@ function total() {
   document.getElementById("totalCount").innerHTML = Contacts.length;
   document.getElementById("favoritesCount").innerHTML = favoritesCounter;
   document.getElementById("emergencyCount").innerHTML = emergency;
+
+  renderSidebarLists(); // ← الجديد
 }
+
 function searchContacts(value) {
   let card = "";
   let found = 0;
@@ -340,4 +392,31 @@ function searchContacts(value) {
         <p class="text-body-tertiary mb-0">Try a different name</p>
       `;
   }
+}
+function toggleFavorite(i) {
+  Contacts[i].isFavorite = !Contacts[i].isFavorite;
+  localStorage.setItem("Contacts", JSON.stringify(Contacts));
+  total();
+  displayContacts();
+}
+
+function toggleEmergency(i) {
+  Contacts[i].isEmergency = !Contacts[i].isEmergency;
+  localStorage.setItem("Contacts", JSON.stringify(Contacts));
+  total();
+  displayContacts();
+}
+setMode("create");
+document.getElementById("contactModal").addEventListener("hidden.bs.modal", function () {
+  clearData();
+  setMode("create");
+});
+function getInitials(name) {
+  let words = name
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w !== "");
+  if (words.length === 0) return "?";
+  if (words.length === 1) return words[0][0].toUpperCase();
+  return (words[0][0] + words[words.length - 1][0]).toUpperCase();
 }
